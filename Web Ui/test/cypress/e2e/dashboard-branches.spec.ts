@@ -1,6 +1,6 @@
 describe("Dashboard Git principal", () => {
   it("muestra el grafo antes de las métricas y permite seleccionar ramas", () => {
-    cy.intercept("GET", "**/api/user/me", { body: { id: 1, email: "demo@example.test", groupid: 1, role: "student" } });
+    cy.intercept("GET", "**/user/me", { body: { id: 1, email: "demo@example.test", groupid: 1, role: "student" } });
     cy.visit("/graph?fake=true&repoOwner=tddlab-demo&repoName=branches-demo", {
       onBeforeLoad(win) { win.localStorage.setItem("selectedMetric", "Dashboard"); },
     });
