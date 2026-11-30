@@ -4,10 +4,10 @@ import type { BranchMetadata } from "./branchVisualization";
 interface BranchFocusBarProps {
   meta: BranchMetadata;
   selectedBranches: ReadonlySet<string> | null;
-  previewBranch?: string | "all" | null;
+  previewBranch?: string | null;
   onToggleBranch: (branch: string) => void;
   onSelectAll: () => void;
-  onPreviewBranch?: (branch: string | "all" | null) => void;
+  onPreviewBranch?: (branch: string | null) => void;
   onViewHistory?: () => void;
 }
 

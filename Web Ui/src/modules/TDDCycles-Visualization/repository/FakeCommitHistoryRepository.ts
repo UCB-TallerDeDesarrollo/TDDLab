@@ -277,7 +277,6 @@ export class FakeCommitHistoryRepository implements CommitHistoryRepository {
   }
 
   async obtainCommitsOfRepo(_owner: string, repoName: string): Promise<CommitDataObject[]> {
-    void _owner;
     const cloned = safeClone(this.getDataset(repoName).commits);
     return cloned.map((commit) => ({
       ...commit,
@@ -294,12 +293,10 @@ export class FakeCommitHistoryRepository implements CommitHistoryRepository {
   }
 
   async obtainCommitTddCycle(_owner: string, repoName: string): Promise<CommitCycle[]> {
-    void _owner;
     return safeClone(this.getDataset(repoName).cycles);
   }
 
   async obtainTDDLogs(_owner: string, repoName: string): Promise<TDDLogEntry[]> {
-    void _owner;
     return safeClone(this.getDataset(repoName).logs);
   }
 }

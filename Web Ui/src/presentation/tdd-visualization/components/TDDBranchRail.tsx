@@ -1,9 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Tooltip from "@mui/material/Tooltip";
 import { indexTestsByCommit, testResult } from "../../../modules/TDDCycles-Visualization/application/commitExecutions";
-import type { TDDLogEntry } from "../../../modules/TDDCycles-Visualization/domain/TDDLogInterfaces";
+import type { TDDLogEntry, GitGraphCommit } from "../../../modules/TDDCycles-Visualization/domain/TDDLogInterfaces";
 import type { CommitDataObject } from "../../../modules/TDDCycles-Visualization/domain/githubCommitInterfaces";
-import type { GitGraphCommit } from "../../../modules/TDDCycles-Visualization/domain/TDDLogInterfaces";
 import { layoutCommits } from "./TDDCommitLanes";
 import {
   BRANCH_PALETTE,
@@ -22,7 +21,7 @@ interface TDDBranchRailProps {
   activeBranches: ReadonlySet<string> | null;
   onSelectCommit?: (commit: CommitDataObject) => void;
   onToggleBranch?: (branch: string) => void;
-  onPreviewBranch?: (branch: string | "all" | null) => void;
+  onPreviewBranch?: (branch: string | null) => void;
 }
 
 const LEFT_GUTTER = 152;
@@ -150,6 +149,7 @@ const TDDBranchRail: React.FC<TDDBranchRailProps> = ({
           height={railData.height}
           viewBox={`0 0 ${railData.width} ${railData.height}`}
           className="tdd-branch-rail-svg"
+          aria-label="Grafo de commits por rama"
         >
           {/* Interactive branch lane labels on left */}
           {railData.useBranchSwimlanes &&
