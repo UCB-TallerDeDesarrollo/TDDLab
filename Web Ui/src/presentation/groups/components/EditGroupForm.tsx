@@ -57,7 +57,7 @@ const EditGroupPopup: React.FC<EditGroupPopupProps> = ({
 
       setValidationDialogOpen(true);
     } catch (error) {
-      console.error("Error al actualizar el grupo:", error);
+      console.error("Error al actualizar el... grupo:", error);
     } finally {
       setSave(false);
     }
